@@ -4,7 +4,7 @@ setup(
     name="axe_security",
     version="2.0.0",
     description="A professional wrapper for Pure Python AES and Custom Hashing. Zero Dependencies.",
-    author="Fevzi Yuşa Karababa",
+    author="Artun Şeker",
     packages=find_packages(),
     install_requires=[
         # ZERO DEPENDENCIES!
