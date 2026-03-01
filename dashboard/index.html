@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AXE Security — Dashboard</title>
+  <meta name="description" content="Interactive dashboard for AXE Security — Pure Python AES-256 encryption library demo."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🔐</span>
+        <span class="logo-text">AXE <span class="accent">Security</span></span>
+      </div>
+      <nav class="nav">
+        <a href="#cipher" class="nav-link">Cipher</a>
+        <a href="#hashing" class="nav-link">Hashing</a>
+        <a href="#stats" class="nav-link">Stats</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <div class="badge">v1.0.0 · Zero Dependencies</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">Pure Python · AES-256 · HMAC-SHA256 · PBKDF2</div>
+        <h1 class="hero-title">
+          Military-Grade<br/>
+          <span class="gradient-text">Encryption</span><br/>
+          Made Simple.
+        </h1>
+        <p class="hero-sub">
+          A zero-dependency cryptography library built from scratch.<br/>
+          No third-party packages. Just pure Python.
+        </p>
+        <div class="hero-cta">
+          <a href="#cipher" class="btn-primary">Try Live Demo</a>
+          <a href="https://github.com" class="btn-secondary">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hex-grid">
+          <div class="hex-stream" id="hexStream"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="256">0</span><span class="stat-unit">-bit</span>
+        <span class="stat-label">AES Key Length</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="100">0</span><span class="stat-unit">K</span>
+        <span class="stat-label">PBKDF2 Iterations</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="25">0</span><span class="stat-unit"></span>
+        <span class="stat-label">Unit Tests Passing</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="0">0</span><span class="stat-unit"></span>
+        <span class="stat-label">External Dependencies</span>
+      </div>
+    </section>
+
+    <!-- Cipher Demo -->
+    <section class="section" id="cipher">
+      <div class="section-label">MODULE 01</div>
+      <h2 class="section-title">Secret<span class="accent">Cipher</span></h2>
+      <p class="section-desc">AES-256-CTR encryption with HMAC-SHA256 integrity verification. Every token is unique — even for the same message.</p>
+
+      <div class="demo-card" id="cipherCard">
+        <div class="demo-panel">
+          <div class="panel-header">
+            <span class="panel-dot green"></span>
+            <span class="panel-title">Encrypt a Message</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Secret Key (256-bit hex)</label>
+            <div class="input-row">
+              <input type="text" id="cipherKey" class="form-input mono" placeholder="Click Generate to create a key" readonly/>
+              <button class="btn-icon" id="generateKeyBtn" title="Generate new key">⚡</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Plaintext Message</label>
+            <textarea id="plaintext" class="form-input textarea" placeholder="Enter your secret message...">Hello! This is a secret message 🔐</textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-action" id="encryptBtn">🔒 Encrypt</button>
+            <button class="btn-action secondary" id="decryptBtn">🔓 Decrypt</button>
+          </div>
+        </div>
+
+        <div class="demo-panel result-panel">
+          <div class="panel-header">
+            <span class="panel-dot blue"></span>
+            <span class="panel-title">Result</span>
+            <button class="copy-btn" id="copyTokenBtn" title="Copy">⎘ Copy</button>
+          </div>
+
+          <div class="result-block" id="cipherResult">
+            <div class="result-placeholder">
+              <span class="placeholder-icon">🔑</span>
+              <span>Generate a key and encrypt a message to see the token here.</span>
+            </div>
+          </div>
+
+          <div class="integrity-badge" id="integrityBadge" style="display:none">
+            <span class="badge-icon">✅</span>
+            <span>HMAC-SHA256 Integrity Verified · Tamper-Proof</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tamper Test -->
+      <div class="demo-card tamper-card">
+        <div class="panel-header">
+          <span class="panel-dot red"></span>
+          <span class="panel-title">🧪 Tamper Detection Test</span>
+        </div>
+        <p class="tamper-desc">Modify any character in the encrypted token. AXE Security will detect tampering and reject it.</p>
+        <div class="form-group">
+          <label class="form-label">Tampered Token</label>
+          <textarea id="tamperedToken" class="form-input textarea short mono" placeholder="Paste an encrypted token here, then modify it..."></textarea>
+        </div>
+        <button class="btn-action danger" id="tamperBtn">☠️ Try to Decrypt Tampered Token</button>
+        <div class="tamper-result" id="tamperResult" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- Hashing Demo -->
+    <section class="section" id="hashing">
+      <div class="section-label">MODULE 02</div>
+      <h2 class="section-title">Password<span class="accent">Hasher</span></h2>
+      <p class="section-desc">PBKDF2-HMAC-SHA256 with 100,000 iterations, 128-bit random salt, and timing-attack-safe verification.</p>
+
+      <div class="demo-card">
+        <div class="demo-panel">
+          <div class="panel-header">
+            <span class="panel-dot green"></span>
+            <span class="panel-title">Hash a Password</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-row">
+              <input type="password" id="passwordInput" class="form-input" placeholder="Enter a password to hash..." value="super_secret_password_123"/>
+              <button class="btn-icon" id="togglePassBtn" title="Show/Hide">👁</button>
+            </div>
+          </div>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+          <button class="btn-action" id="hashBtn" style="margin-top:1.2rem">🔨 Hash Password</button>
+        </div>
+
+        <div class="demo-panel result-panel">
+          <div class="panel-header">
+            <span class="panel-dot purple"></span>
+            <span class="panel-title">Stored Hash</span>
+          </div>
+          <div class="result-block mono" id="hashResult">
+            <div class="result-placeholder">
+              <span class="placeholder-icon">🔏</span>
+              <span>The secure hash will appear here.</span>
+            </div>
+          </div>
+          <div class="hash-parts" id="hashParts" style="display:none">
+            <div class="hash-part"><span class="part-label">Algorithm</span><span class="part-val">PBKDF2-HMAC-SHA256</span></div>
+            <div class="hash-part"><span class="part-label">Iterations</span><span class="part-val">100,000</span></div>
+            <div class="hash-part"><span class="part-label">Salt Size</span><span class="part-val">128-bit (16 bytes)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verify Section -->
+      <div class="demo-card tamper-card">
+        <div class="panel-header">
+          <span class="panel-dot green"></span>
+          <span class="panel-title">✅ Verify Password</span>
+        </div>
+        <div class="verify-grid">
+          <div class="form-group">
+            <label class="form-label">Password to Verify</label>
+            <input type="text" id="verifyInput" class="form-input" placeholder="Enter password to verify..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stored Hash</label>
+            <input type="text" id="verifyHash" class="form-input mono" placeholder="Paste the stored hash here..." />
+          </div>
+        </div>
+        <button class="btn-action" id="verifyBtn">🔍 Verify Password</button>
+        <div class="verify-result" id="verifyResult" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section arch-section" id="about">
+      <div class="section-label">INTERNALS</div>
+      <h2 class="section-title">How It <span class="accent">Works</span></h2>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-icon">🔑</div>
+          <h3>Key Generation</h3>
+          <p>Uses <code>os.urandom(32)</code> — cryptographically strong random bytes from the OS entropy pool.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">📦</div>
+          <h3>AES-256-CTR</h3>
+          <p>Counter Mode converts AES block cipher into a stream cipher. Each block encrypted separately with an incrementing counter.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">🛡️</div>
+          <h3>HMAC-SHA256</h3>
+          <p>Every ciphertext is signed with a MAC tag. If even one bit changes, decryption is rejected — guaranteed tamper detection.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">🧂</div>
+          <h3>Random Nonce/Salt</h3>
+          <p>16-byte nonce per encryption, 16-byte salt per hash. Makes rainbow table and replay attacks computationally infeasible.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">🐌</div>
+          <h3>PBKDF2 Stretching</h3>
+          <p>100,000 iterations of SHA-256 make each hash computation ~100ms — brute-force attacks become impractically slow.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">⏱️</div>
+          <h3>Timing Attack Safe</h3>
+          <p>Password comparisons use <code>hmac.compare_digest()</code> — constant-time comparison prevents timing side-channel attacks.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">🔐 AXE Security</div>
+      <div class="footer-meta">Built by <strong>Artun Şeker</strong> · Pure Python · MIT License · v1.0.0</div>
+      <div class="footer-note">⚠️ This dashboard simulates the library in JavaScript for demo purposes. For production, use the Python package.</div>
+    </div>
+  </footer>
+
+  <script src="crypto-sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

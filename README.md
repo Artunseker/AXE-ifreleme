@@ -136,4 +136,4 @@ Beklenen çıktı:
 
 ## 📄 Lisans
 
-MIT License — © 2024 Artun Şeker
+MIT License — © 2026 Artun Şeker
