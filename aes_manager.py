@@ -1,3 +1,10 @@
+# ============================================================
+# aes_manager.py — OPSIYONEL DEMO MODÜLÜ
+# Bu dosya Python'un yerleşik 'cryptography' kütüphanesini kullanır.
+# Kullanmak için: pip install axe_security[full]
+# axe_security paketi (cipher.py, hashing.py) ZEROdependency çalışır.
+# ============================================================
+
 import os
 import base64
 from typing import Tuple
